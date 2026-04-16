@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Motorbike Licensing Test</title>
+
+<style>
+body {
+    font-family: 'Segoe UI';
+    background: #eef2f7;
+    padding: 20px;
+}
+.card {
+    background: white;
+    padding: 25px;
+    margin: 20px auto;
+    max-width: 720px;
+    border-radius: 12px;
+    border: 3px solid #2c3e50;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+h2 { text-align: center; }
+
+.btn {
+    padding: 10px 15px;
+    margin: 8px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+.do { background: #27ae60; color: white; }
+.dont { background: #c0392b; color: white; }
+.next { background: #2980b9; color: white; }
+.retry { background: #f39c12; color: white; }
+
+.hidden { display: none; }
+</style>
+
+</head>
+
+<body>
+
+<!-- INTRO -->
+<div class="card" id="s1">
+<h2>🏍️ Motorbike Licensing Test</h2>
+<p>Test your knowledge of road safety, rules, and riding behavior.</p>
+<p>✔ Passing Marks: <b>80%</b></p>
+<button class="btn next" onclick="go('s2')">Start</button>
+</div>
+
+<!-- KNOWLEDGE -->
+<div class="card hidden" id="s2">
+<h2>🚨 Why Safety Matters</h2>
+<p>🌍 1.19 million people die every year in road accidents.</p>
+<p>🪖 Helmets reduce risk by 70%</p>
+<p>⚡ Speeding is a major cause</p>
+<button class="btn next" onclick="go('s3')">Next</button>
+</div>
+
+<div class="card hidden" id="s3">
+<h2>🪖 Safety Gear</h2>
+<p>🪖 Helmet | 🧥 Jacket | 🧤 Gloves | 👢 Boots | 🦺 Vest</p>
+<button class="btn next" onclick="go('q1')">Start Test</button>
+</div>
+
+<!-- QUESTIONS (8 TOTAL) -->
+
+<!-- TEMPLATE USED MULTIPLE TIMES -->
+
+<!-- Q1 -->
+<div class="card hidden" id="q1">
+<h2>Helmet Usage</h2>
+<p>Rider is wearing helmet</p>
+<button class="btn do" onclick="ans('q1',true)">Do</button>
+<button class="btn dont" onclick="ans('q1',false)">Don't</button>
+</div>
+
+<div class="card hidden" id="q1_c">
+<h2>✅ Correct</h2>
+<p>🪖 Helmet protects your head and reduces fatal injury risk.</p>
+<button class="btn next" onclick="go('q2')">Next</button>
+</div>
+
+<div class="card hidden" id="q1_w">
+<h2>❌ Incorrect</h2>
+<button class="btn retry" onclick="retry('q1')">Retry</button>
+<button class="btn next" onclick="go('q2')">Continue</button>
+</div>
+
+<!-- Q2 -->
+<div class="card hidden" id="q2">
+<h2>Mobile Usage</h2>
+<p>📱 Using phone while riding</p>
+<button class="btn do" onclick="ans('q2',false)">Do</button>
+<button class="btn dont" onclick="ans('q2',true)">Don't</button>
+</div>
+
+<div class="card hidden" id="q2_c">
+<h2>✅ Correct</h2>
+<p>📵 Phone usage reduces attention and increases accident risk.</p>
+<button class="btn next" onclick="go('q3')">Next</button>
+</div>
+
+<div class="card hidden" id="q2_w">
+<h2>❌ Incorrect</h2>
+<button class="btn retry" onclick="retry('q2')">Retry</button>
+<button class="btn next" onclick="go('q3')">Continue</button>
+</div>
+
+<!-- Q3 -->
+<div class="card hidden" id="q3">
+<h2>Traffic Signal 🚦</h2>
+<p>Red light means?</p>
+<button class="btn do" onclick="ans('q3',false)">Go</button>
+<button class="btn dont" onclick="ans('q3',true)">Stop</button>
+</div>
+
+<div class="card hidden" id="q3_c">
+<h2>✅ Correct</h2>
+<p>🚦 Red means STOP for safety.</p>
+<button class="btn next" onclick="go('q4')">Next</button>
+</div>
+
+<div class="card hidden" id="q3_w">
+<h2>❌ Incorrect</h2>
+<button class="btn retry" onclick="retry('q3')">Retry</button>
+<button class="btn next" onclick="go('q4')">Continue</button>
+</div>
+
+<!-- Q4 -->
+<div class="card hidden" id="q4">
+<h2>Wrong Way 🚫</h2>
+<p>Driving opposite lane</p>
+<button class="btn do" onclick="ans('q4',false)">Do</button>
+<button class="btn dont" onclick="ans('q4',true)">Don't</button>
+</div>
+
+<div class="card hidden" id="q4_c">
+<h2>✅ Correct</h2>
+<p>🚫 Wrong-side driving causes severe accidents.</p>
+<button class="btn next" onclick="go('q5')">Next</button>
+</div>
+
+<div class="card hidden" id="q4_w">
+<h2>❌ Incorrect</h2>
+<button class="btn retry" onclick="retry('q4')">Retry</button>
+<button class="btn next" onclick="go('q5')">Continue</button>
+</div>
+
+<!-- Q5 -->
+<div class="card hidden" id="q5">
+<h2>U-Turn 🔄</h2>
+<p>Taking U-turn in no U-turn zone</p>
+<button class="btn do" onclick="ans('q5',false)">Do</button>
+<button class="btn dont" onclick="ans('q5',true)">Don't</button>
+</div>
+
+<div class="card hidden" id="q5_c">
+<h2>✅ Correct</h2>
+<p>🔄 U-turns only allowed where permitted.</p>
+<button class="btn next" onclick="go('q6')">Next</button>
+</div>
+
+<div class="card hidden" id="q5_w">
+<h2>❌ Incorrect</h2>
+<button class="btn retry" onclick="retry('q5')">Retry</button>
+<button class="btn next" onclick="go('q6')">Continue</button>
+</div>
+
+<!-- Q6 -->
+<div class="card hidden" id="q6">
+<h2>Speeding ⚡</h2>
+<p>Exceeding speed limit</p>
+<button class="btn do" onclick="ans('q6',false)">Do</button>
+<button class="btn dont" onclick="ans('q6',true)">Don't</button>
+</div>
+
+<div class="card hidden" id="q6_c">
+<h2>✅ Correct</h2>
+<p>⚡ Speeding reduces control and increases crash severity.</p>
+<button class="btn next" onclick="go('q7')">Next</button>
+</div>
+
+<div class="card hidden" id="q6_w">
+<h2>❌ Incorrect</h2>
+<button class="btn retry" onclick="retry('q6')">Retry</button>
+<button class="btn next" onclick="go('q7')">Continue</button>
+</div>
+
+<!-- Q7 -->
+<div class="card hidden" id="q7">
+<h2>Lane Discipline 🛣️</h2>
+<p>Following lane rules</p>
+<button class="btn do" onclick="ans('q7',true)">Do</button>
+<button class="btn dont" onclick="ans('q7',false)">Don't</button>
+</div>
+
+<div class="card hidden" id="q7_c">
+<h2>✅ Correct</h2>
+<p>🛣️ Lane discipline ensures smooth traffic flow.</p>
+<button class="btn next" onclick="go('q8')">Next</button>
+</div>
+
+<div class="card hidden" id="q7_w">
+<h2>❌ Incorrect</h2>
+<button class="btn retry" onclick="retry('q7')">Retry</button>
+<button class="btn next" onclick="go('q8')">Continue</button>
+</div>
+
+<!-- Q8 -->
+<div class="card hidden" id="q8">
+<h2>Indicator Usage 🔔</h2>
+<p>Using indicators while turning</p>
+<button class="btn do" onclick="ans('q8',true)">Do</button>
+<button class="btn dont" onclick="ans('q8',false)">Don't</button>
+</div>
+
+<div class="card hidden" id="q8_c">
+<h2>✅ Correct</h2>
+<p>🔔 Indicators alert other drivers and prevent accidents.</p>
+<button class="btn next" onclick="result()">Finish</button>
+</div>
+
+<div class="card hidden" id="q8_w">
+<h2>❌ Incorrect</h2>
+<button class="btn retry" onclick="retry('q8')">Retry</button>
+<button class="btn next" onclick="result()">Finish</button>
+</div>
+
+<!-- RESULT -->
+<div class="card hidden" id="res">
+<h2>🎯 Final Result</h2>
+<p id="final"></p>
+<button class="btn next" onclick="restart()">🔄 Retake</button>
+<button class="btn next" onclick="go('s2')">📘 Review</button>
+</div>
+
+<script>
+let score = 0;
+let answered = {};
+
+function go(id){
+    document.querySelectorAll('.card').forEach(c=>c.classList.add('hidden'));
+    document.getElementById(id).classList.remove('hidden');
+}
+
+function ans(q, correct){
+    if(answered[q]) return;
+    answered[q] = true;
+    if(correct) score++;
+    go(q + (correct ? "_c" : "_w"));
+}
+
+function retry(q){
+    answered[q] = false;
+    go(q);
+}
+
+function result(){
+    go("res");
+    let percent = (score/8)*100;
+
+    let msg = percent >= 80 
+    ? "✅ You scored " + percent + "% — You PASSED the licensing test!"
+    : "❌ You scored " + percent + "% — You FAILED. Please review and retry.";
+
+    document.getElementById("final").innerText = msg;
+}
+
+function restart(){
+    score = 0;
+    answered = {};
+    go("q1");
+}
+</script>
+
+</body>
+</html>
